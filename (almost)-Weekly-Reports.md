@@ -12,6 +12,14 @@ When activated, the plugin adds a new button to the toolbar that switches to the
 
 # GLG2D Drawing the main map
 
-2015-05-15
+2015-06-15
 
 GLG2D has been activated to draw the main map. We cannot simply use the paint()-Method of the original MapView here, because it uses Java2D to draw the view and stores that on a bitmap which is then painted. Instead, we query the list of layers to draw and then draw each of them individually. Some minor bugs in GLG2D were fixed and it is now compatible to the version of JOGL used. It still has issues with the background texture that shows the download area. Transparent areas also do not have the right opacity set.
+
+# Bug fixes in GLG2D
+
+2015-06-22
+
+GLG2D had many bugs (and sill has some) that were caused because JOSM uses some features of Java2D that a normal swing application does not need and that probably were not tested. There is still a bug in the drawing of dashed lines, the dash lengths and offsets are not respected the right way.
+
+Other than that, the map view looks fine now.
