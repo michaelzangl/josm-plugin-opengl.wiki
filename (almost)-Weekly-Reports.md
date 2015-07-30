@@ -23,3 +23,15 @@ GLG2D has been activated to draw the main map. We cannot simply use the paint()-
 GLG2D had many bugs (and sill has some) that were caused because JOSM uses some features of Java2D that a normal swing application does not need and that probably were not tested. There is still a bug in the drawing of dashed lines, the dash lengths and offsets are not respected the right way.
 
 Other than that, the map view looks fine now.
+
+# Patches to JOSM applied
+
+2015-07-05
+
+The patches to JOSM that are required to integrate the new map view are now merged in JOSM. This allows you to run the plugin without the need of using a custom JSOM build.
+
+# Multi-threaded geometry generation and caching
+
+2015-07-30
+
+Rendering the map has seen a lot of changes the past weeks. The geometries are now generated in separate threads during the render process. They are then added to a cache that allows them to be reused, even if the map view was moved/scaled. The current effort is to invalidate that cache whenever the style for elements changes and  to regenerate the correct new geometry.
