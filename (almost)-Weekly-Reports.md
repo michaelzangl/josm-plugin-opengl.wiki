@@ -35,3 +35,11 @@ The patches to JOSM that are required to integrate the new map view are now merg
 2015-07-30
 
 Rendering the map has seen a lot of changes the past weeks. The geometries are now generated in separate threads during the render process. They are then added to a cache that allows them to be reused, even if the map view was moved/scaled. The current effort is to invalidate that cache whenever the style for elements changes and  to regenerate the correct new geometry.
+
+# Cache invalidation
+
+2015-08-11
+
+Geometry generation and merging has seen many small improvements that increased drawing speed a lot. Thin lines are now drawn as GL_LINE_STRIP (or related), respecting dashes. A performance test has been added that automatically renders some examples and compares the render result and times for Java2D and OpenGL.
+
+Cache invalidation is on it's way and works mostly for the hover-effect and style changes to single elements. It is a difficult task, there are still some cases there, that are not handled. I need to add Listeners on those, some of the listeners are not even provided by JOSM.
