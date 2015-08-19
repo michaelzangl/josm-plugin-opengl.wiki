@@ -43,3 +43,13 @@ Rendering the map has seen a lot of changes the past weeks. The geometries are n
 Geometry generation and merging has seen many small improvements that increased drawing speed a lot. Thin lines are now drawn as GL_LINE_STRIP (or related), respecting dashes. A performance test has been added that automatically renders some examples and compares the render result and times for Java2D and OpenGL.
 
 Cache invalidation is on it's way and works mostly for the hover-effect and style changes to single elements. It is a difficult task, there are still some cases there, that are not handled. I need to add Listeners on those, some of the listeners are not even provided by JOSM.
+
+# Final cleanup
+
+2015-08-19
+
+A lot of small changes made the plugin pretty usable the last few days. Many minor bugs were closed, background geometry generation activated and lots of documentation added.
+
+The plugin is now ready to be used and tested. There will be some bugs, but all in all it should work and improve drawing speed especially in denser areas.
+
+I also did a [first release](https://github.com/michaelzangl/josm-plugin-opengl/releases/tag/v0.1)
