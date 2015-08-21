@@ -37,7 +37,7 @@ It is difficult to compare the real performance, since OpenGL has a different dr
 
 ## A field scene
 
-Tested was a field scene with several ways, a few labels and some landuse areas.
+Tested was a field scene with several ways, a few labels and some landuse areas. The same line/node was used for both tests.
 
 || Java2D | OpenGL
 ---|---|---
@@ -50,3 +50,26 @@ select everything | 101ms | (65 + 55 + 86)ms = 206ms
 
 # An urban area
 An urban area with lots of buildings, some streets.
+
+|| Java2D | OpenGL
+---|---|---
+first data on screen | 856ms | 458ms
+first full draw | 856ms | (458 + 100 + 41 + 43 + 36 + 74 + 51)ms = 803ms
+move map view a bit | 106ms | 14ms
+hover one line | 98ms | 133ms
+hover one node | 109ms | 24ms
+select one line | 95ms | 114ms
+select everything | 138ms | (71 + 68)ms = 139ms
+
+# A city area
+Part of a city with lots of tagged shops, different kinds of geometries and more difficult buildings (multipolyons, ...)
+
+|| Java2D | OpenGL
+---|---|---
+first data on screen | 659ms | 383ms
+first full draw | 659ms | (383 + 66 + 84 + 65 + 74 + 101 + 54 + 74 + 47 + 67 + 101 + 105 + 161 + 99 + 84 + 165 + 158 + 322)ms = 2210ms
+move map view a bit | 453ms | 64ms
+hover one line | 335ms | 80ms
+hover one node | 323ms | 73ms
+select one line | 326ms | 68ms
+select everything | 452ms | (133 + 876 + 181 + 161 + 102 + 111 + 96 + 144 + 278 + 358)ms = 2440ms
